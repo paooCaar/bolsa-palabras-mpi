@@ -1,6 +1,16 @@
-https://www.gutenberg.org/cache/epub/2243/pg2243.txt
-https://www.gutenberg.org/cache/epub/1513/pg1513.txt
-https://www.gutenberg.org/cache/epub/1524/pg1524.txt
-https://www.gutenberg.org/cache/epub/2243/pg2243.txt
-https://www.gutenberg.org/cache/epub/1513/pg1513.txt
-https://www.gutenberg.org/cache/epub/1524/pg1524.txt
+# Lista de libros: una URL por línea. Las líneas con '#' se ignoran.
+# Sirve cualquier URL de texto plano (http://, https://) o archivo local (file://).
+#
+# Project Gutenberg está en mantenimiento, así que usamos copias de libros
+# de Gutenberg (corpus NLTK) alojadas en GitHub:
+https://raw.githubusercontent.com/fbarth/ml-course/master/slides/Aula06-aprendizadoBaseadoInstancias/codigos/corpora/gutenberg/shakespeare-hamlet.txt
+https://raw.githubusercontent.com/fbarth/ml-course/master/slides/Aula06-aprendizadoBaseadoInstancias/codigos/corpora/gutenberg/shakespeare-macbeth.txt
+https://raw.githubusercontent.com/fbarth/ml-course/master/slides/Aula06-aprendizadoBaseadoInstancias/codigos/corpora/gutenberg/shakespeare-caesar.txt
+https://raw.githubusercontent.com/fbarth/ml-course/master/slides/Aula06-aprendizadoBaseadoInstancias/codigos/corpora/gutenberg/shakespeare-hamlet.txt
+https://raw.githubusercontent.com/fbarth/ml-course/master/slides/Aula06-aprendizadoBaseadoInstancias/codigos/corpora/gutenberg/shakespeare-macbeth.txt
+https://raw.githubusercontent.com/fbarth/ml-course/master/slides/Aula06-aprendizadoBaseadoInstancias/codigos/corpora/gutenberg/shakespeare-caesar.txt
+#
+# Cuando Gutenberg regrese, se pueden usar directamente (quitar el '#'):
+# https://www.gutenberg.org/cache/epub/2243/pg2243.txt
+# https://www.gutenberg.org/cache/epub/1513/pg1513.txt
+# https://www.gutenberg.org/cache/epub/1524/pg1524.txt

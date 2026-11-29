@@ -1,0 +1,16 @@
+# Libros ya descargados en la carpeta libros/ (rutas relativas a la carpeta del proyecto).
+# Usar si no hay internet o si el servidor de los libros está caído:
+#   mpirun -np 4 ./bin/bolsa_palabras libros_locales.txt
+libros/austen-emma.txt
+libros/austen-persuasion.txt
+libros/austen-sense.txt
+libros/bible-kjv.txt
+libros/blake-poems.txt
+libros/chesterton-ball.txt
+libros/chesterton-brown.txt
+libros/chesterton-thursday.txt
+libros/milton-paradise.txt
+libros/shakespeare-caesar.txt
+libros/shakespeare-hamlet.txt
+libros/shakespeare-macbeth.txt
+libros/whitman-leaves.txt

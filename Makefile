@@ -9,6 +9,11 @@
 #   make run-local    -> igual, pero con los libros de la carpeta libros/
 #   make clean        -> borra el ejecutable y los CSV generados
 #
+# Versión sin comentarios (carpeta sin_comentarios/), mismo programa:
+#   make sin           -> compila y lo deja en bin/bolsa_sin
+#   make run-sin       -> corre la versión sin comentarios con libros.txt
+#   make run-local-sin -> corre la versión sin comentarios con libros/
+#
 # Para cambiar el número de procesos:  make run NP=6
 # ============================================================================
 
@@ -30,12 +35,18 @@ FUENTE   = src/bolsa_palabras.cpp
 CABECERA = src/utilidades.hpp
 BINARIO  = bin/bolsa_palabras
 
+# Versión sin comentarios: mismo código, solo sin comentarios.
+# Usa su propio utilidades.hpp (el que está en sin_comentarios/).
+FUENTE_SIN   = sin_comentarios/bolsa_palabras.cpp
+CABECERA_SIN = sin_comentarios/utilidades.hpp
+BINARIO_SIN  = bin/bolsa_sin
+
 # Número de procesos por defecto para "make run" y "make run-local"
 NP       = 4
 
 # Estos nombres son acciones, no archivos; así make no los confunde con
 # archivos que pudieran llamarse igual.
-.PHONY: all run run-local clean
+.PHONY: all run run-local sin run-sin run-local-sin clean
 
 # Lo que se hace al escribir solo "make": construir el ejecutable.
 all: $(BINARIO)
@@ -54,6 +65,21 @@ run: $(BINARIO)
 # Correr con los libros ya descargados en libros/ (no necesita internet).
 run-local: $(BINARIO)
 	mpirun -np $(NP) ./$(BINARIO) libros_locales.txt
+
+# ---- Versión sin comentarios ----
+# Mismas reglas que arriba, pero con los archivos de sin_comentarios/.
+# Se corre desde la carpeta principal para que encuentre libros.txt y libros/.
+sin: $(BINARIO_SIN)
+
+$(BINARIO_SIN): $(FUENTE_SIN) $(CABECERA_SIN)
+	mkdir -p bin
+	$(CXX) $(CXXFLAGS) $(FUENTE_SIN) -o $(BINARIO_SIN) $(LDLIBS)
+
+run-sin: $(BINARIO_SIN)
+	mpirun -np $(NP) ./$(BINARIO_SIN) libros.txt
+
+run-local-sin: $(BINARIO_SIN)
+	mpirun -np $(NP) ./$(BINARIO_SIN) libros_locales.txt
 
 # Dejar la carpeta limpia: borra lo que genera la compilación y la ejecución.
 clean:

@@ -70,3 +70,7 @@ Testing/
 bin/
 hola_mpi
 *.csv
+
+# Archivo que crea el Finder de macOS (no es parte del proyecto)
+.DS_Store
+
